@@ -1,10 +1,9 @@
-import duckdb
+import pandas as pd
 from .config import CURATED
 
-def run():
-    con = duckdb.connect((CURATED/"olist.duckdb").as_posix())
-    con.execute("COPY (SELECT * FROM summary_daily) TO ? (FORMAT PARQUET);",
-                [(CURATED/"tableau_summary_daily.parquet").as_posix()])
-    con.execute("COPY (SELECT * FROM v_fact) TO ? (FORMAT PARQUET);",
-                [(CURATED/"tableau_fact_orders.parquet").as_posix()])
-    con.close()
+def export_csv():
+    df = pd.read_parquet(CURATED/"tableau_fact_orders.parquet")
+    df.to_csv(CURATED/"fact_orders.csv", index=False)
+
+    df2 = pd.read_parquet(CURATED/"tableau_summary_daily.parquet")
+    df2.to_csv(CURATED/"summary_daily.csv", index=False)
