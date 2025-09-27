@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "olist-analytics"
+version = "0.1.0"
+description = "ETL for Olist + exports for Tableau"
+authors = ["Aniket Patole <you@example.com>"]
+readme = "README.md"
+packages = [{ include = "olist_etl", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pandas = "*"
+polars = "*"
+pyarrow = "*"
+duckdb = "*"
+python-dotenv = "*"
+kaggle = "*"
+tqdm = "*"
+pandera = "*"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "*"
+black = "*"
+pytest = "*"
+pytest-cov = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
